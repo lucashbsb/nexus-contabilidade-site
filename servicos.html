@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços contábeis para empresas — Nexus Contabilidade</title>
+<meta name="description" content="Conheça os serviços da Nexus Contabilidade: contabilidade completa, abertura e regularização de empresas, departamento pessoal, BPO financeiro e planejamento tributário.">
+<meta name="theme-color" content="#1C2436">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+
+/* hero com seletor */
+.s-hero{position:relative;overflow:hidden;background:var(--paper);isolation:isolate}
+.s-hero .mark{position:absolute;left:-6%;bottom:-18%;width:min(560px,48vw);opacity:.06;z-index:-1;pointer-events:none}
+.s-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center;padding-top:calc(var(--header) + clamp(48px,7vw,88px));padding-bottom:clamp(48px,6vw,72px)}
+.s-hero-copy{display:flex;flex-direction:column;gap:22px}
+.s-hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.025em}
+.s-hero h1 span{color:var(--bronze-txt)}
+.s-hero .lead{color:var(--text)}
+.picker{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.picker button{width:100%;display:flex;align-items:center;gap:16px;min-height:62px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:left;cursor:pointer;font-family:var(--head);font-size:15.5px;font-weight:600;color:var(--ink);transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.picker .pi{width:38px;height:38px;border-radius:10px;background:var(--paper);display:flex;align-items:center;justify-content:center;flex:none;color:var(--bronze-txt);transition:background-color .2s,color .2s}
+.picker .arr{margin-left:auto;opacity:.45;transition:transform .2s,opacity .2s}
+@media (hover:hover){.picker button:hover{border-color:var(--bronze)}.picker button:hover .arr{opacity:1;transform:translateX(3px)}}
+.picker button[aria-current="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.picker button[aria-current="true"] .pi{background:rgba(194,173,130,.16);color:var(--bronze-on-dark)}
+.picker button[aria-current="true"] .arr{opacity:1;color:var(--bronze-on-dark)}
+
+/* vitrine */
+.showcase-sec{background:var(--paper);padding-bottom:clamp(80px,10vw,120px)}
+.showcase{position:relative}
+.stage{background:#fff;border-radius:22px;box-shadow:0 30px 60px -40px rgba(28,36,54,.35);padding:clamp(20px,3vw,36px)}
+.slide{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.slide.active{display:grid;animation:sfade .45s ease}
+@keyframes sfade{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+.s-card{position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(120% 120% at 100% 0%,#2E3A55 0%,var(--navy-900) 55%,var(--navy-950) 100%);color:#DCE0E8;padding:clamp(28px,3.4vw,44px);min-height:380px;display:flex;flex-direction:column;gap:22px;isolation:isolate}
+.s-card .wm{position:absolute;right:-60px;bottom:-50px;width:260px;opacity:.06;z-index:-1}
+.s-card .ib{width:58px;height:58px;border-radius:14px;background:rgba(194,173,130,.14);border:1px solid var(--line-dark);display:flex;align-items:center;justify-content:center;color:var(--bronze-on-dark)}
+.s-card .lbl{font-family:var(--head);font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-on-dark);padding-bottom:16px;border-bottom:1px solid var(--line-dark)}
+.s-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.s-card li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#E8EBF1}
+.s-card li .ck{width:22px;height:22px;border-radius:50%;background:var(--bronze-btn);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.s-copy{display:flex;flex-direction:column;gap:18px;padding-block:8px}
+.s-copy .kick{font-family:var(--head);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-txt);line-height:1.5}
+.s-copy h2{font-size:clamp(30px,3.4vw,44px)}
+.s-copy p{margin:0;color:var(--text)}
+.s-copy .for{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--paper);font-size:15px;color:var(--text)}
+.s-copy .for b{color:var(--ink)}
+.s-copy .for svg{flex:none;margin-top:2px;color:var(--bronze-txt)}
+.s-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.s-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px}
+.s-arrow{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--navy);box-shadow:0 6px 16px -10px rgba(28,36,54,.4);transition:background-color .2s,color .2s,border-color .2s}
+@media (hover:hover){.s-arrow:hover{background:var(--navy);color:#fff;border-color:var(--navy)}}
+.dots{display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 6px 16px -10px rgba(28,36,54,.4)}
+.dots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.dots button i{width:9px;height:9px;border-radius:50%;background:#C9CCD3;transition:background-color .2s,transform .2s}
+.dots button[aria-current="true"] i{background:var(--navy);transform:scale(1.25)}
+.counter{font-family:var(--head);font-size:14px;font-weight:600;color:var(--muted);min-width:52px;text-align:center}
+
+/* faixa diagnóstico */
+.diag{background:var(--navy-900);color:#C9CFDB;position:relative;overflow:hidden;isolation:isolate}
+.diag .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(64px,8vw,96px)}
+.diag .mark{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:420px;opacity:.05;z-index:-1}
+.diag h2{color:#fff}
+.diag ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.diag li{display:flex;gap:12px;align-items:flex-start;color:#DCE0E8}
+.diag li svg{flex:none;margin-top:3px}
+.diag .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+@media (max-width:960px){
+  .s-hero .wrap,.slide,.diag .wrap{grid-template-columns:minmax(0,1fr)}
+  .s-card{min-height:0}
+}
+@media (max-width:640px){
+  .picker button{min-height:56px;font-size:15px}
+  .stage{padding:14px;border-radius:18px}
+  .s-card{padding:24px 20px}
+  .s-actions .btn{flex:1 1 100%}
+  .s-nav{gap:10px}
+  .dots button{width:28px}
+  .diag .ctas .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body class="page-inner">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" id="topo">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Nexus Contabilidade — início"><img src="img/logo-dark.png" alt="Nexus Contabilidade" width="179" height="42"></a>
+    <nav class="nav" aria-label="Principal">
+      <a class="nl" href="index.html">Início</a>
+      <a class="nl active" href="servicos.html" aria-current="page">Serviços</a>
+      <a class="nl" href="planos.html">Planos</a>
+      <div class="dd">
+        <button class="nl dd-btn" type="button" aria-expanded="false" aria-controls="dd-conteudos">Conteúdos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" id="dd-conteudos">
+          <a href="blog.html">Blog</a>
+          <a href="calculadora.html">Calculadora</a>
+          <a href="links.html">Links úteis</a>
+        </div>
+      </div>
+      <a class="btn btn-bronze" href="#contato">Fale conosco</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="menu-mobile" inert>
+  <a class="ml" href="index.html">Início</a>
+  <a class="ml" href="servicos.html">Serviços</a>
+  <a class="ml" href="planos.html">Planos</a>
+  <span class="ml-group">Conteúdos</span>
+  <div class="ml-sub"><a href="blog.html">Blog</a><a href="calculadora.html">Calculadora</a><a href="links.html">Links úteis</a></div>
+  <a class="ml" href="#contato">Contato</a>
+  <div class="mm-cta">
+    <a class="btn btn-bronze" href="#contato">Solicitar proposta</a>
+    <a class="btn btn-ghost-light" data-wa href="#contato">Falar no WhatsApp</a>
+  </div>
+</div>
+
+<main id="conteudo">
+
+<!-- HERO + SELETOR -->
+<section class="s-hero" aria-labelledby="s-title">
+  <img class="mark" src="img/icon.png" alt="" width="640" height="497">
+  <div class="wrap">
+    <div class="s-hero-copy reveal">
+      <span class="eyebrow">Contabilidade sem complicação</span>
+      <h1 id="s-title">Conheça nossos <span>serviços.</span></h1>
+      <p class="lead">A Nexus cuida da parte contábil, fiscal, trabalhista e financeira da sua empresa. Escolha um serviço para ver o que está incluído e fale com um especialista.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-navy" href="#contato">Solicitar proposta</a>
+        <a class="btn btn-ghost" data-wa href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Falar no WhatsApp</a>
+      </div>
+    </div>
+    <nav class="reveal" aria-label="Escolha um serviço">
+      <ul class="picker" data-picker></ul>
+    </nav>
+  </div>
+</section>
+
+<!-- VITRINE -->
+<section class="showcase-sec" id="detalhes" aria-label="Detalhes do serviço">
+  <div class="wrap">
+    <div class="showcase reveal" data-showcase aria-roledescription="carrossel" aria-label="Serviços da Nexus">
+      <div class="stage" data-stage aria-live="polite"></div>
+      <div class="s-nav">
+        <button class="s-arrow" type="button" data-prev aria-label="Serviço anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots" data-dots role="group" aria-label="Escolher serviço"></div>
+        <span class="counter" data-counter aria-hidden="true">1 / 5</span>
+        <button class="s-arrow" type="button" data-next aria-label="Próximo serviço"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section class="diag dark" aria-labelledby="diag-t">
+  <img class="mark" src="img/icon-white.png" alt="" width="640" height="497">
+  <div class="wrap">
+    <div class="reveal" style="display:flex;flex-direction:column;gap:20px">
+      <span class="eyebrow">Não sabe por onde começar?</span>
+      <h2 id="diag-t">Faça um diagnóstico da sua empresa, sem compromisso.</h2>
+      <p class="lead">Conte como está a empresa hoje. Analisamos sua situação e indicamos quais serviços fazem sentido agora.</p>
+      <div class="ctas"><a class="btn btn-bronze" href="#contato">Quero um diagnóstico</a><a class="btn btn-ghost-light" href="index.html#planos">Ver planos</a></div>
+    </div>
+    <ul class="reveal">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2AD82" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Análise do regime tributário e das atividades</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2AD82" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verificação de pendências e obrigações</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2AD82" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Proposta com os serviços que sua empresa precisa</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2AD82" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transição cuidadosa se você já tem contador</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section dark" id="contato" aria-labelledby="contato-t" style="background:var(--navy-950)">
+  <div class="wrap contact">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Fale conosco</span>
+      <h2 id="contato-t">Deixe sua dúvida e entraremos em contato.</h2>
+      <p class="lead">Escolha o serviço de interesse e conte um pouco sobre a sua empresa.</p>
+      <ul class="contact-list">
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><small>WhatsApp</small><a data-wa href="#contato"><b data-c="whatsappLabel"></b></a></span></li>
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><b data-c="email"></b></span></li>
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Endereço</small><b data-c="endereco"></b></span></li>
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Atendimento</small><b data-c="horario"></b></span></li>
+      </ul>
+    </div>
+    <form class="lead-form reveal" novalidate data-form>
+      <h3>Qual serviço você procura?</h3>
+      <p class="sub">Leva menos de 1 minuto. Retornamos pelo canal que você preferir.</p>
+      <div class="field" data-f="nome"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="err" id="e-nome"></span></div>
+      <div class="field" data-f="fone"><label for="f-fone">WhatsApp</label><input id="f-fone" name="fone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 0 0000-0000" required><span class="err" id="e-fone"></span></div>
+      <div class="field" data-f="email"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+      <div class="field"><label for="f-cnpj">CNPJ <small>(opcional)</small></label><input id="f-cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+      <div class="field" data-f="servico"><label for="f-servico">Serviço de interesse</label>
+        <select id="f-servico" name="servico" required>
+          <option value="">Selecione o serviço</option>
+          <option>Contabilidade</option>
+          <option>Abertura e legalização</option>
+          <option>Departamento pessoal</option>
+          <option>BPO financeiro</option>
+          <option>Consultoria tributária</option>
+          <option>Trocar de contador</option>
+          <option>Outro assunto</option>
+        </select><span class="err" id="e-servico"></span></div>
+      <div class="field"><label for="f-regime">Regime atual <small>(se souber)</small></label>
+        <select id="f-regime" name="regime">
+          <option value="">Não sei</option>
+          <option>MEI</option><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option>
+        </select></div>
+      <div class="field full"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="msg" placeholder="Conte um pouco sobre a sua empresa ou dúvida."></textarea></div>
+      <p class="consent">Ao enviar, você concorda que a Nexus use seus dados para responder a este contato, conforme a LGPD.</p>
+      <div class="form-actions">
+        <button class="btn btn-navy" type="submit">Enviar solicitação</button>
+        <a class="btn btn-ghost" data-wa-form href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
+      </div>
+      <div class="form-ok" role="status" aria-live="polite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ok-text>Recebemos sua solicitação.</span></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-news">
+      <div><h4>Newsletter</h4><p>Receba por e-mail as mudanças em impostos e prazos que afetam a sua empresa.</p></div>
+      <form class="news-form" data-news novalidate>
+        <label class="sr" for="news-email">Seu e-mail</label>
+        <input id="news-email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+        <button class="btn btn-bronze" type="submit">Inscrever-se</button>
+        <p class="news-note">Ao se inscrever, você aceita receber e-mails da Nexus e pode cancelar quando quiser. Veja a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+        <p class="news-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="img/logo-dark.png" alt="Nexus Contabilidade" width="222" height="52">
+        <p>Contabilidade consultiva para empresas que querem crescer com organização e segurança.</p>
+      </div>
+      <div class="f-col">
+        <h4>Navegue</h4>
+        <ul><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="planos.html">Planos</a></li><li><a href="calculadora.html">Calculadora</a></li><li><a href="blog.html">Blog</a></li><li><a href="links.html">Links úteis</a></li><li><a href="politica-de-privacidade.html">Política de Privacidade</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h4>Serviços</h4>
+        <ul><li><a href="servicos.html#contabil">Contabilidade</a></li><li><a href="servicos.html#abertura">Abertura e legalização</a></li><li><a href="servicos.html#dp">Departamento pessoal</a></li><li><a href="servicos.html#bpo">BPO financeiro</a></li><li><a href="servicos.html#consultoria">Consultoria tributária</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h4>Contato</h4>
+        <p><a data-wa href="#contato">WhatsApp <span data-c="whatsappLabel"></span></a></p>
+        <p>E-mail: <span data-c="email"></span></p>
+        <p>Endereço: <span data-c="endereco"></span></p>
+        <p><a data-ig href="#contato">Instagram <span data-c="instagram"></span></a></p>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span data-year>2026</span> Nexus Contabilidade · CNPJ <span data-c="cnpj"></span></span>
+      <span class="f-links"><button type="button" class="linkbtn" data-cookie-prefs>Preferências de cookies</button><a href="#topo">Voltar ao topo ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#contato" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z" fill="currentColor" stroke="none"/></svg></a>
+
+<div class="cookie" data-cookie role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para o site funcionar e, se você permitir, para medir as visitas e o resultado dos nossos anúncios. Saiba mais na <a href="politica-de-privacidade.html#cookies">Política de Privacidade</a>.</p>
+  <div class="cookie-acts"><button type="button" class="btn btn-ghost-light btn-sm" data-cookie-prefs>Preferências</button><button type="button" class="btn btn-ghost-light btn-sm" data-cookie="reject">Recusar</button><button type="button" class="btn btn-bronze btn-sm" data-cookie="accept">Aceitar</button></div>
+</div>
+<div class="cmodal" data-cmodal role="dialog" aria-modal="true" aria-labelledby="cm-t" hidden>
+  <div class="cm-box">
+    <h2 id="cm-t">Preferências de cookies</h2>
+    <p>Escolha quais cookies a Nexus pode usar. Você pode mudar quando quiser pelo link no rodapé.</p>
+    <label class="cm-row"><span><b>Necessários</b><small>Fazem o site funcionar e guardam esta escolha. Sempre ativos.</small></span><input type="checkbox" checked disabled></label>
+    <label class="cm-row"><span><b>Medição</b><small>Contam visitas e mostram como o site é usado, de forma agregada.</small></span><input type="checkbox" data-cm="analytics"></label>
+    <label class="cm-row"><span><b>Marketing</b><small>Medem o resultado dos anúncios e permitem mostrar anúncios relevantes.</small></span><input type="checkbox" data-cm="marketing"></label>
+    <div class="cm-acts"><button type="button" class="btn btn-ghost" data-cm-close>Cancelar</button><button type="button" class="btn btn-navy" data-cm-save>Salvar preferências</button></div>
+  </div>
+</div>
+
+<script>
+/* conteúdo dos serviços — edite aqui */
+var SERVICOS=[
+  {id:'contabil', nome:'Contabilidade completa', curto:'Contabilidade',
+   kick:'Rotina contábil e fiscal em dia, com números para decidir',
+   desc:'Cuidamos da escrituração, da apuração dos impostos e das obrigações da sua empresa — e transformamos os números em informação útil para o dia a dia do seu negócio.',
+   para:'empresas do Simples Nacional, Lucro Presumido e Lucro Real que querem tudo em dia e um contador próximo.',
+   itens:['Escrituração contábil e fiscal','Apuração de impostos e envio das guias','Entrega das obrigações acessórias','Balanço patrimonial e DRE','Atendimento para dúvidas do dia a dia'],
+   cta:'Quero contabilidade completa', form:'Contabilidade',
+   icon:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h1M14 11h1M9 15h1M14 15h1"/>'},
+  {id:'abertura', nome:'Abertura e regularização de empresas', curto:'Abertura e regularização',
+   kick:'Assessoria completa na abertura, alteração e regularização',
+   desc:'Simplificamos cada etapa da formalização: da escolha das atividades e do regime tributário ao registro, às inscrições e às licenças necessárias para operar.',
+   para:'quem vai abrir o primeiro CNPJ, mudar sócios ou endereço, sair do MEI ou resolver pendências.',
+   itens:['Natureza jurídica, atividades (CNAE) e regime','Registro, CNPJ e inscrições','Alvarás e licenças de funcionamento','Alterações contratuais e baixa','Regularização de pendências e saída do MEI'],
+   cta:'Quero abrir ou regularizar minha empresa', form:'Abertura e legalização',
+   icon:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>'},
+  {id:'dp', nome:'Departamento pessoal e folha de pagamento', curto:'Departamento pessoal',
+   kick:'Folha, encargos e rotinas trabalhistas sem dor de cabeça',
+   desc:'Processamos a folha e cuidamos das rotinas trabalhistas com atenção aos prazos, para sua equipe receber certo e sua empresa evitar passivos.',
+   para:'empresas com funcionários ou sócios que recebem pró-labore.',
+   itens:['Folha de pagamento e pró-labore','Admissões, demissões e rescisões','Férias e 13º salário','eSocial, FGTS e INSS','Orientação sobre rotinas trabalhistas'],
+   cta:'Quero cuidar da minha folha', form:'Departamento pessoal',
+   icon:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6 6 0 0 1 3 5.5"/>'},
+  {id:'bpo', nome:'BPO financeiro', curto:'BPO financeiro',
+   kick:'Seu financeiro organizado, com o caixa sob controle',
+   desc:'Assumimos a rotina financeira da empresa — pagamentos, recebimentos e conciliação — e entregamos relatórios para você acompanhar o resultado sem perder tempo.',
+   para:'donos de empresa que querem sair da planilha e ter clareza sobre o caixa.',
+   itens:['Contas a pagar e a receber','Conciliação bancária','Fluxo de caixa e projeções','Emissão de notas e cobranças','Relatórios gerenciais mensais'],
+   cta:'Quero organizar meu financeiro', form:'BPO financeiro',
+   icon:'<path d="M12 3v9h9A9 9 0 1 1 12 3z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'},
+  {id:'consultoria', nome:'Consultoria e planejamento tributário', curto:'Planejamento tributário',
+   kick:'O imposto correto, dentro da lei',
+   desc:'Analisamos atividade, faturamento, margem e folha para indicar o regime mais vantajoso, revisar o enquadramento e preparar sua empresa para a reforma tributária.',
+   para:'empresas que sentem que pagam imposto demais ou que estão crescendo e precisam rever o regime.',
+   itens:['Comparativo entre Simples, Presumido e Real','Revisão do enquadramento e das atividades','Orientação sobre a reforma tributária','Indicadores para tomada de decisão','Acompanhamento periódico com especialista'],
+   cta:'Quero uma análise tributária', form:'Consultoria tributária',
+   icon:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>'}
+];
+</script>
+<script src="js/site.js"></script>
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var CK='<span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141A28" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  function ico(p,s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'+p+'</svg>';}
+  var N=SERVICOS.length, cur=0;
+
+  /* seletor */
+  $('[data-picker]').innerHTML=SERVICOS.map(function(s,i){
+    return '<li><button type="button" data-i="'+i+'" aria-controls="sl-'+s.id+'"><span class="pi">'+ico(s.icon,20)+'</span><span>'+s.nome+'</span><svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>';
+  }).join('');
+
+  /* slides */
+  $('[data-stage]').innerHTML=SERVICOS.map(function(s,i){
+    return '<article class="slide" id="sl-'+s.id+'" role="group" aria-roledescription="serviço" aria-label="'+(i+1)+' de '+N+': '+s.nome+'">'+
+      '<div class="s-card"><img class="wm" src="img/icon-white.png" alt=""><span class="ib">'+ico(s.icon,28)+'</span><span class="lbl">Nexus Contabilidade</span><ul>'+s.itens.map(function(t){return '<li>'+CK+'<span>'+t+'</span></li>';}).join('')+'</ul></div>'+
+      '<div class="s-copy"><span class="kick">'+s.kick+'</span><h2>'+s.nome+'</h2><p>'+s.desc+'</p>'+
+      '<p class="for"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span><b>Para quem é:</b> '+s.para+'</span></p>'+
+      '<div class="s-actions"><a class="btn btn-bronze" href="#contato" data-pick="'+s.form+'">'+s.cta+'</a><a class="btn btn-ghost" href="#contato" data-pick="'+s.form+'">Fale conosco</a></div></div>'+
+    '</article>';
+  }).join('');
+  $('[data-dots]').innerHTML=SERVICOS.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-label="'+s.curto+'"><i></i></button>';}).join('');
+
+  function show(i,scroll){
+    cur=(i+N)%N;
+    $$('.slide').forEach(function(el,k){el.classList.toggle('active',k===cur);});
+    $$('[data-picker] button').forEach(function(b,k){ if(k===cur) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    $$('[data-dots] button').forEach(function(b,k){ if(k===cur) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    $('[data-counter]').textContent=(cur+1)+' / '+N;
+    if(scroll){ var t=$('#detalhes').getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:t,behavior:'smooth'}); }
+  }
+  $$('[data-picker] button').forEach(function(b){ b.addEventListener('click',function(){ show(+b.getAttribute('data-i'),true); }); });
+  $$('[data-dots] button').forEach(function(b){ b.addEventListener('click',function(){ show(+b.getAttribute('data-i')); }); });
+  $('[data-prev]').addEventListener('click',function(){ show(cur-1); });
+  $('[data-next]').addEventListener('click',function(){ show(cur+1); });
+  $('[data-showcase]').addEventListener('keydown',function(e){
+    if(e.target.closest('input,select,textarea')) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); show(cur+1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); show(cur-1); }
+  });
+  var sx=null, stage=$('[data-stage]');
+  stage.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  stage.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>60) show(cur+(dx<0?1:-1)); sx=null; });
+
+  /* CTA preenche o formulário */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-pick]'); if(a && window.NexusForm) window.NexusForm.setService(a.getAttribute('data-pick'));
+  });
+
+  /* link direto: servicos.html#abertura */
+  function fromHash(scroll){
+    var h=(location.hash||'').slice(1); var i=SERVICOS.map(function(s){return s.id;}).indexOf(h);
+    if(i>-1){ show(i,scroll); return true; } return false;
+  }
+  $$('[data-go]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var i=SERVICOS.map(function(s){return s.id;}).indexOf(a.getAttribute('data-go')); show(i,true); }); });
+  if(!fromHash(false)) show(0);
+  else setTimeout(function(){ var t=$('#detalhes').getBoundingClientRect().top+window.scrollY-90; window.scrollTo({top:t}); },60);
+  window.addEventListener('hashchange',function(){ fromHash(true); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de regime tributário — Nexus Contabilidade</title>
+<meta name="description" content="Compare uma estimativa de impostos no MEI, no Simples Nacional e no Lucro Presumido para a sua empresa.">
+<meta name="theme-color" content="#1C2436">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-inner">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" id="topo">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Nexus Contabilidade — início"><img src="img/logo-dark.png" alt="Nexus Contabilidade" width="179" height="42"></a>
+    <nav class="nav" aria-label="Principal">
+      <a class="nl" href="index.html">Início</a>
+      <a class="nl" href="servicos.html">Serviços</a>
+      <a class="nl" href="planos.html">Planos</a>
+      <div class="dd">
+        <button class="nl dd-btn active" type="button" aria-expanded="false" aria-controls="dd-conteudos">Conteúdos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" id="dd-conteudos">
+          <a href="blog.html">Blog</a>
+          <a href="calculadora.html" aria-current="page" class="on">Calculadora</a>
+          <a href="links.html">Links úteis</a>
+        </div>
+      </div>
+      <a class="btn btn-bronze" href="#contato">Fale conosco</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="menu-mobile" inert>
+  <a class="ml" href="index.html">Início</a>
+  <a class="ml" href="servicos.html">Serviços</a>
+  <a class="ml" href="planos.html">Planos</a>
+  <span class="ml-group">Conteúdos</span>
+  <div class="ml-sub"><a href="blog.html">Blog</a><a href="calculadora.html">Calculadora</a><a href="links.html">Links úteis</a></div>
+  <a class="ml" href="#contato">Contato</a>
+  <div class="mm-cta">
+    <a class="btn btn-bronze" href="#contato">Solicitar proposta</a>
+    <a class="btn btn-ghost-light" data-wa href="#contato">Falar no WhatsApp</a>
+  </div>
+</div>
+
+<main id="conteudo">
+<section class="p-hero" aria-labelledby="c-title">
+  <div class="wrap">
+    <span class="eyebrow">Calculadora</span>
+    <h1 id="c-title">Qual regime tributário é <span>melhor para sua empresa?</span></h1>
+    <p class="lead">Informe a atividade e o faturamento médio. Comparamos uma estimativa mensal de impostos no MEI, no Simples Nacional e no Lucro Presumido, com as regras de 2026.</p>
+  </div>
+</section>
+
+<section class="calc" aria-label="Calculadora">
+  <div class="wrap calc-grid">
+    <form class="c-form" data-calc novalidate onsubmit="return false">
+      <h2>Dados da sua empresa</h2>
+      <fieldset class="field" style="border:0;margin:0;padding:0">
+        <legend style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:7px;padding:0">Atividade principal</legend>
+        <div class="pills">
+          <label><input type="radio" name="ativ" value="servicos" checked><span>Serviços</span></label>
+          <label><input type="radio" name="ativ" value="comercio"><span>Comércio</span></label>
+          <label><input type="radio" name="ativ" value="industria"><span>Indústria</span></label>
+        </div>
+      </fieldset>
+      <div class="field" data-area>
+        <label for="c-area">Área de serviço</label>
+        <select id="c-area">
+          <option value="fatorR">Consultoria, tecnologia, saúde, engenharia, publicidade e outras atividades intelectuais</option>
+          <option value="iii">Salão de beleza, manutenção, academia, agência de viagens e similares</option>
+          <option value="iv">Construção civil, limpeza, vigilância ou advocacia</option>
+          <option value="nao">Não encontrei a minha área</option>
+        </select>
+        <small class="hint" data-area-hint></small>
+      </div>
+      <div class="field">
+        <label for="c-fat">Faturamento médio mensal</label>
+        <div class="money"><span>R$</span><input id="c-fat" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-describedby="c-fat-h"></div>
+        <small class="hint" id="c-fat-h">Considere a média dos últimos 12 meses.</small>
+      </div>
+      <div class="field">
+        <label for="c-folha">Folha de pagamento mensal <small>(opcional)</small></label>
+        <div class="money"><span>R$</span><input id="c-folha" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-describedby="c-folha-h"></div>
+        <small class="hint" id="c-folha-h">Salários + pró-labore dos sócios.</small>
+      </div>
+      <p class="disc">A estimativa considera o faturamento estável nos últimos 12 meses e regras gerais. Não substitui a análise de um contador.</p>
+    </form>
+
+    <div class="c-res" data-res aria-live="polite">
+      <div class="c-empty"><b>Preencha o faturamento</b>O comparativo aparece aqui assim que você informar o faturamento médio mensal.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="contato" aria-labelledby="contato-t" style="background:var(--navy-950)">
+  <div class="wrap contact">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Fale conosco</span>
+      <h2 id="contato-t">Quer saber o valor exato para a sua empresa?</h2>
+      <p class="lead">A calculadora dá uma ideia. No diagnóstico, um especialista da Nexus analisa CNAE, município, folha e créditos e indica o melhor regime.</p>
+      <ul class="contact-list">
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><small>WhatsApp</small><a data-wa href="#contato"><b data-c="whatsappLabel"></b></a></span></li>
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>E-mail</small><b data-c="email"></b></span></li>
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Endereço</small><b data-c="endereco"></b></span></li>
+        <li><span class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Atendimento</small><b data-c="horario"></b></span></li>
+      </ul>
+    </div>
+    <form class="lead-form reveal" novalidate data-form>
+      <h3>Pedir um diagnóstico</h3>
+      <p class="sub">Leva menos de 1 minuto. Retornamos pelo canal que você preferir.</p>
+      <div class="field" data-f="nome"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="err" id="e-nome"></span></div>
+      <div class="field" data-f="fone"><label for="f-fone">WhatsApp</label><input id="f-fone" name="fone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 0 0000-0000" required><span class="err" id="e-fone"></span></div>
+      <div class="field" data-f="email"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+      <div class="field"><label for="f-cnpj">CNPJ <small>(opcional)</small></label><input id="f-cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+      <div class="field" data-f="servico"><label for="f-servico">Serviço de interesse</label>
+        <select id="f-servico" name="servico" required>
+          <option value="">Selecione o serviço</option>
+          <option>Abrir uma empresa</option>
+          <option>Trocar de contador</option>
+          <option>Contabilidade</option>
+          <option>Abertura e legalização</option>
+          <option>Departamento pessoal</option>
+          <option>BPO financeiro</option>
+          <option>Consultoria tributária</option>
+          <option>Outro assunto</option>
+        </select><span class="err" id="e-servico"></span></div>
+      <div class="field"><label for="f-regime">Regime atual <small>(se souber)</small></label>
+        <select id="f-regime" name="regime">
+          <option value="">Não sei</option>
+          <option>MEI</option><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option>
+        </select></div>
+      <div class="field full"><label for="f-msg">Mensagem <small>(opcional)</small></label><textarea id="f-msg" name="msg" placeholder="Conte um pouco sobre a sua empresa ou dúvida."></textarea></div>
+      <p class="consent">Ao enviar, você concorda que a Nexus use seus dados para responder a este contato, conforme a LGPD.</p>
+      <div class="form-actions">
+        <button class="btn btn-navy" type="submit">Enviar solicitação</button>
+        <a class="btn btn-ghost" data-wa-form href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
+      </div>
+      <div class="form-ok" role="status" aria-live="polite"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-ok-text>Recebemos sua solicitação.</span></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-news">
+      <div><h4>Newsletter</h4><p>Receba por e-mail as mudanças em impostos e prazos que afetam a sua empresa.</p></div>
+      <form class="news-form" data-news novalidate>
+        <label class="sr" for="news-email">Seu e-mail</label>
+        <input id="news-email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+        <button class="btn btn-bronze" type="submit">Inscrever-se</button>
+        <p class="news-note">Ao se inscrever, você aceita receber e-mails da Nexus e pode cancelar quando quiser. Veja a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+        <p class="news-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="img/logo-dark.png" alt="Nexus Contabilidade" width="222" height="52">
+        <p>Contabilidade consultiva para empresas que querem crescer com organização e segurança.</p>
+      </div>
+      <div class="f-col">
+        <h4>Navegue</h4>
+        <ul><li><a href="index.html">Início</a></li><li><a href="servicos.html">Serviços</a></li><li><a href="planos.html">Planos</a></li><li><a href="calculadora.html">Calculadora</a></li><li><a href="blog.html">Blog</a></li><li><a href="links.html">Links úteis</a></li><li><a href="politica-de-privacidade.html">Política de Privacidade</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h4>Serviços</h4>
+        <ul><li><a href="servicos.html#contabil">Contabilidade</a></li><li><a href="servicos.html#abertura">Abertura e legalização</a></li><li><a href="servicos.html#dp">Departamento pessoal</a></li><li><a href="servicos.html#bpo">BPO financeiro</a></li><li><a href="servicos.html#consultoria">Consultoria tributária</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h4>Contato</h4>
+        <p><a data-wa href="#contato">WhatsApp <span data-c="whatsappLabel"></span></a></p>
+        <p>E-mail: <span data-c="email"></span></p>
+        <p>Endereço: <span data-c="endereco"></span></p>
+        <p><a data-ig href="#contato">Instagram <span data-c="instagram"></span></a></p>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span data-year>2026</span> Nexus Contabilidade · CNPJ <span data-c="cnpj"></span></span>
+      <span class="f-links"><button type="button" class="linkbtn" data-cookie-prefs>Preferências de cookies</button><a href="#topo">Voltar ao topo ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#contato" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z" fill="currentColor" stroke="none"/></svg></a>
+
+<div class="cookie" data-cookie role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para o site funcionar e, se você permitir, para medir as visitas e o resultado dos nossos anúncios. Saiba mais na <a href="politica-de-privacidade.html#cookies">Política de Privacidade</a>.</p>
+  <div class="cookie-acts"><button type="button" class="btn btn-ghost-light btn-sm" data-cookie-prefs>Preferências</button><button type="button" class="btn btn-ghost-light btn-sm" data-cookie="reject">Recusar</button><button type="button" class="btn btn-bronze btn-sm" data-cookie="accept">Aceitar</button></div>
+</div>
+<div class="cmodal" data-cmodal role="dialog" aria-modal="true" aria-labelledby="cm-t" hidden>
+  <div class="cm-box">
+    <h2 id="cm-t">Preferências de cookies</h2>
+    <p>Escolha quais cookies a Nexus pode usar. Você pode mudar quando quiser pelo link no rodapé.</p>
+    <label class="cm-row"><span><b>Necessários</b><small>Fazem o site funcionar e guardam esta escolha. Sempre ativos.</small></span><input type="checkbox" checked disabled></label>
+    <label class="cm-row"><span><b>Medição</b><small>Contam visitas e mostram como o site é usado, de forma agregada.</small></span><input type="checkbox" data-cm="analytics"></label>
+    <label class="cm-row"><span><b>Marketing</b><small>Medem o resultado dos anúncios e permitem mostrar anúncios relevantes.</small></span><input type="checkbox" data-cm="marketing"></label>
+    <div class="cm-acts"><button type="button" class="btn btn-ghost" data-cm-close>Cancelar</button><button type="button" class="btn btn-navy" data-cm-save>Salvar preferências</button></div>
+  </div>
+</div>
+
+<script src="js/site.js"></script>
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  /* ===== parâmetros 2026 ===== */
+  var SM=1621;                               // salário mínimo 2026 (Decreto 12.797/2025)
+  var MEI_LIMITE=81000;                      // limite anual do MEI
+  var MEI_INSS=SM*0.05, MEI_ICMS=1, MEI_ISS=5;
+  var SIMPLES_LIMITE=4800000;
+  var ANEXOS={
+    I:  [[180000,.04,0],[360000,.073,5940],[720000,.095,13860],[1800000,.107,22500],[3600000,.143,87300],[4800000,.19,378000]],
+    II: [[180000,.045,0],[360000,.078,5940],[720000,.10,13860],[1800000,.112,22500],[3600000,.147,85500],[4800000,.30,720000]],
+    III:[[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]],
+    IV: [[180000,.045,0],[360000,.09,8100],[720000,.102,12420],[1800000,.14,39780],[3600000,.22,183780],[4800000,.33,828000]],
+    V:  [[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]]
+  };
+  var ISS_PRESUMIDO=0.05;                    // estimativa: 2% a 5% conforme o município
+  var HINTS={fatorR:'Usa o Fator R: com folha de 28% ou mais do faturamento, Anexo III; abaixo disso, Anexo V.',iii:'Simples Nacional no Anexo III.',iv:'Simples Nacional no Anexo IV: o INSS patronal (20% da folha) é pago à parte.',nao:'Estimamos pelo Fator R.'};
+
+  var fat=$('#c-fat'), folha=$('#c-folha'), area=$('#c-area');
+  function money(el){ var d=el.value.replace(/\D/g,'').replace(/^0+/,''); if(!d){ el.value=''; return; } while(d.length<3) d='0'+d; var n=d.slice(0,-2), c=d.slice(-2); el.value=Number(n).toLocaleString('pt-BR')+','+c; }
+  function val(el){ var d=el.value.replace(/\D/g,''); return d? Number(d)/100 : 0; }
+  function brl(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function pct(v){ return (v*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})+'%'; }
+  function ativ(){ return $('input[name=ativ]:checked').value; }
+
+  function simplesRate(anexo,rbt){ var t=ANEXOS[anexo]; for(var i=0;i<t.length;i++){ if(rbt<=t[i][0]){ return {ef:(rbt*t[i][1]-t[i][2])/rbt, nom:t[i][1], faixa:i+1}; } } return null; }
+
+  function calc(){
+    var m=val(fat), f=val(folha), a=ativ(), ar=area.value, serv=a==='servicos';
+    $('[data-area]').style.display=serv?'':'none';
+    $('[data-area-hint]').textContent=HINTS[ar];
+    var box=$('[data-res]');
+    if(!m){ box.innerHTML='<div class="c-empty"><b>Preencha o faturamento</b>O comparativo aparece aqui assim que você informar o faturamento médio mensal.</div>'; return; }
+    var R=m*12, out=[];
+
+    /* MEI */
+    var mei={nome:'MEI',linhas:[]};
+    if(R>MEI_LIMITE){ mei.off='Faturamento acima de R$ 81 mil por ano.'; }
+    else if(serv && (ar==='fatorR'||ar==='iv')){ mei.off='Atividade em geral não permitida no MEI.'; }
+    else {
+      var das=MEI_INSS+(serv?MEI_ISS:MEI_ICMS);
+      mei.linhas.push(['DAS-MEI (INSS 5% do salário mínimo + '+(serv?'ISS R$ 5':'ICMS R$ 1')+')',das]);
+      if(f>0) mei.linhas.push(['Encargos do funcionário (3% INSS + 8% FGTS)',f*0.11]);
+      mei.total=mei.linhas.reduce(function(s,l){return s+l[1];},0);
+      mei.why= f>0 ? 'MEI pode ter no máximo 1 funcionário.' : 'Valor fixo, se a atividade estiver na lista do MEI.';
+    }
+    out.push(mei);
+
+    /* Simples */
+    var anexo, fr=m? f/m : 0, sim={nome:'Simples Nacional',linhas:[]};
+    if(!serv) anexo= a==='comercio'?'I':'II';
+    else if(ar==='iii') anexo='III';
+    else if(ar==='iv') anexo='IV';
+    else anexo= fr>=0.28?'III':'V';
+    if(R>SIMPLES_LIMITE){ sim.off='Faturamento acima de R$ 4,8 milhões por ano.'; }
+    else {
+      var r=simplesRate(anexo,R);
+      sim.linhas.push(['DAS · Anexo '+anexo+', faixa '+r.faixa+' (alíquota efetiva '+pct(r.ef)+')',m*r.ef]);
+      if(anexo==='IV' && f>0) sim.linhas.push(['INSS patronal à parte (20% da folha)',f*0.20]);
+      sim.total=sim.linhas.reduce(function(s,l){return s+l[1];},0);
+      sim.why='Anexo '+anexo+(r.faixa===6?' · na última faixa, ICMS/ISS são pagos à parte':'');
+    }
+    out.push(sim);
+
+    /* Lucro Presumido */
+    var pIR=serv?0.32:0.08, pCS=serv?0.32:0.12, exc=Math.max(0,R-5000000);
+    var bIR=R*pIR+exc*pIR*0.10, bCS=R*pCS+exc*pCS*0.10;
+    var irpj=bIR*0.15+Math.max(0,bIR-240000)*0.10, csll=bCS*0.09, pis=R*0.0065, cof=R*0.03;
+    var lp={nome:'Lucro Presumido',linhas:[
+      ['IRPJ (15% + adicional de 10%)',irpj/12],['CSLL (9%)',csll/12],['PIS (0,65%)',pis/12],['Cofins (3%)',cof/12]
+    ]};
+    if(serv) lp.linhas.push(['ISS estimado (5%)',R*ISS_PRESUMIDO/12]);
+    if(f>0) lp.linhas.push(['INSS patronal (20% da folha)',f*0.20]);
+    lp.total=lp.linhas.reduce(function(s,l){return s+l[1];},0);
+    lp.why= serv ? 'Presunção de 32% sobre o faturamento' : 'Não inclui ICMS/IPI, que dependem do estado e dos créditos';
+    if(exc>0) lp.why+=' · inclui o acréscimo da LC 224/2025';
+    out.push(lp);
+
+    var ok=out.filter(function(o){return !o.off;}); var best=ok.reduce(function(b,o){ return !b||o.total<b.total?o:b; },null);
+    var max=ok.reduce(function(x,o){return Math.max(x,o.total);},0)||1;
+
+    var h='<div class="rcards">'+out.map(function(o){
+      if(o.off) return '<div class="rc off"><span class="rn">'+o.nome+'</span><span class="rv">Não se aplica</span><span class="why">'+o.off+'</span></div>';
+      return '<div class="rc'+(o===best?' best':'')+'">'+(o===best?'<span class="tag">Menor estimativa</span>':'')+'<span class="rn">'+o.nome+'</span><span class="rv">'+brl(o.total)+' <small>/mês</small></span><span class="rp">'+pct(o.total/m)+' do faturamento</span><span class="why">'+o.why+'</span></div>';
+    }).join('')+'</div>';
+
+    h+='<div class="bars-c"><h3>Comparativo mensal</h3>'+out.map(function(o){
+      if(o.off) return '<div class="bar off"><span>'+o.nome+'</span><span class="t"><i style="width:0"></i></span><span class="v">—</span></div>';
+      return '<div class="bar'+(o===best?' best':'')+'"><span>'+o.nome+'</span><span class="t"><i style="width:'+Math.max(2,o.total/max*100).toFixed(1)+'%"></i></span><span class="v">'+brl(o.total)+'</span></div>';
+    }).join('')+'</div>';
+
+    if(serv && (ar==='fatorR'||ar==='nao')){
+      h+='<div class="c-fr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>'+
+        (f>0 ? '<b>Fator R: '+pct(fr)+'.</b> '+(fr>=0.28?'Como a folha é de 28% ou mais do faturamento, sua empresa fica no Anexo III, a partir de 6%.':'Abaixo de 28%, sua empresa fica no Anexo V, a partir de 15,5%. Aumentar o pró-labore pode levar ao Anexo III; vale simular com um contador.')
+             : '<b>Informe a folha para calcular o Fator R.</b> Sem folha, consideramos o Anexo V, a partir de 15,5%.')+'</span></div>';
+    }
+
+    h+='<details class="details"><summary>Ver detalhes do cálculo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><table><thead><tr><th>Item</th><th>Por mês</th></tr></thead><tbody>'+
+      ok.map(function(o){ return '<tr><td class="sub" colspan="2">'+o.nome+'</td></tr>'+o.linhas.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+brl(l[1])+'</td></tr>';}).join('')+'<tr><td class="sub">Total</td><td class="sub">'+brl(o.total)+'</td></tr>'; }).join('')+
+      '</tbody></table></details>';
+
+    h+='<div class="c-cta"><p>Os números reais dependem do CNAE, do município, do estado, da folha e dos créditos. Peça uma análise exata para a sua empresa.</p><a class="btn btn-navy" href="#contato" data-diag>Falar com um especialista</a></div>';
+    h+='<p class="disc">Estimativa para orientação, com regras gerais de 2026: salário mínimo de R$ 1.621, tabelas do Simples Nacional (LC 123/2006) e presunção do Lucro Presumido com o acréscimo da LC 224/2025 sobre a receita acima de R$ 5 milhões. No Lucro Presumido não estão incluídos ICMS/IPI nem outros encargos da folha. Em 2027, o limite do MEI sobe para R$ 110 mil (LC 238/2026). Não substitui a análise de um contador.</p>';
+    box.innerHTML=h;
+  }
+
+  [fat,folha].forEach(function(el){ el.addEventListener('input',function(){ money(el); calc(); }); });
+  area.addEventListener('change',calc);
+  $$('input[name=ativ]').forEach(function(r){ r.addEventListener('change',calc); });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-diag]')){
+      if(window.NexusForm) window.NexusForm.setService('Consultoria tributária');
+      var msg=$('#f-msg'); if(msg && !msg.value && val(fat)) msg.value='Usei a calculadora: faturamento médio de '+brl(val(fat))+' por mês'+(val(folha)?' e folha de '+brl(val(folha)):'')+'. Quero uma análise do melhor regime.';
+    }
+  });
+  calc();
+})();
+</script>
+
+</body>
+</html>
